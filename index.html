@@ -2511,8 +2511,7 @@ window.START_CARDS = [
       // preservar valores de formulário
       const src = document.querySelectorAll('input,select,textarea'), dst = doc.querySelectorAll('input,select,textarea');
       src.forEach((el, i) => { const d = dst[i]; if (!d) return; if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) d.setAttribute('checked', ''); } else if (el.tagName === 'SELECT') { [...d.options].forEach((o, k) => { if (el.options[k] && el.options[k].selected) o.setAttribute('selected', ''); }); } else d.setAttribute('value', el.value); });
-      const html = '<!DOCTYPE html>\n' + doc.outerHTML.replace('<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
-</body>', '<scr' + 'ipt>window.onload=function(){setTimeout(function(){window.print()},300)}</scr' + 'ipt></body>');
+      const html = '<!DOCTYPE html>\n' + doc.outerHTML.replace('</body>', '<scr' + 'ipt>window.onload=function(){setTimeout(function(){window.print()},300)}</scr' + 'ipt></body>');
       saveFramed('impressao.html', html, 'text/html');
       if (global.App) global.App.toast('Abra o ficheiro impressao.html para imprimir', 'info', 5000);
     };
@@ -21657,5 +21656,6 @@ try {
 <script>
 App.init();
 </script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
